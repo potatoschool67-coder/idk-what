@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="50%" style="stop-color:#16213e"/>
+      <stop offset="100%" style="stop-color:#0f3460"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+
+  <foreignObject x="0" y="0" width="1200" height="800">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#fff;overflow:hidden">
+
+      <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        .screen{display:none;flex-direction:column;align-items:center;padding:20px;min-height:100vh}
+        #menu{display:flex;justify-content:center;padding-top:60px}
+        h1{font-size:2.5rem;margin-bottom:30px;text-shadow:0 0 20px rgba(255,255,255,0.3);letter-spacing:3px}
+        .menu-section{background:rgba(255,255,255,0.1);border-radius:15px;padding:30px;margin:15px;width:100%;max-width:420px;text-align:center;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1)}
+        .menu-section h2{margin-bottom:20px;font-size:1.3rem;color:#e94560}
+        input{padding:12px 20px;font-size:1rem;border:2px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.1);color:#fff;width:100%;margin-bottom:15px;transition:all .3s}
+        input::placeholder{color:rgba(255,255,255,0.5)}
+        input:focus{outline:none;border-color:#e94560;background:rgba(255,255,255,0.15)}
+        .solo-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+        .btn{padding:12px 25px;font-size:1rem;font-weight:bold;border:none;border-radius:8px;cursor:pointer;transition:all .3s;text-transform:uppercase;letter-spacing:1px}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 5px 20px rgba(0,0,0,0.3)}
+        .btn:active{transform:translateY(0)}
+        .btn-green{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff}
+        .btn-red{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff}
+        .btn-blue{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff}
+        .btn-purple{background:linear-gradient(135deg,#9b59b6,#8e44ad);color:#fff}
+        .game-header{width:100%;text-align:center;margin-bottom:5px}
+        .game-header h1{font-size:1.8rem;margin-bottom:5px}
+        .game-area{background:rgba(0,0,0,0.3);border-radius:15px;padding:15px;margin:8px 0;border:2px solid rgba(255,255,255,0.1);width:100%;max-width:900px}
+        .dealer-area text-align:center
+        .communal-area text-align:center
+        .area-label{font-size:.8rem;color:rgba(255,255,255,0.7);margin-bottom:8px;text-transform:uppercase;letter-spacing:2px}
+        .cards-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+        .cards-row.communal .card{transform:scale(1.15);box-shadow:0 0 30px rgba(233,69,96,0.5)}
+        .card{width:75px;height:108px;background:#fff;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:7px;position:relative;box-shadow:0 4px 15px rgba(0,0,0,0.3);font-weight:bold;transition:transform .3s;flex-shrink:0}
+        .card:hover{transform:translateY(-5px)}
+        .card-corner{display:flex;flex-direction:column;align-items:center;font-size:.75rem;line-height:1}
+        .card-corner.top-left{align-self:flex-start}
+        .card-corner.bottom-right{align-self:flex-end;transform:rotate(180deg)}
+        .card-center{font-size:1.8rem;display:flex;align-items:center;justify-content:center;flex:1}
+        .card-back{background:linear-gradient(135deg,#2c3e50,#34495e);border:3px solid #ecf0f1;background-image:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.1) 10px,rgba(255,255,255,0.1) 20px)}
+        .card-joker{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+        .joker-symbol{font-size:2.2rem;margin-bottom:5px}
+        .joker-label{font-size:.75rem;letter-spacing:2px}
+        .players-container{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 0;width:100%;max-width:900px}
+        .player-box{background:rgba(255,255,255,0.1);border-radius:12px;padding:12px;min-width:160px;text-align:center;border:2px solid rgba(255,255,255,0.1);transition:all .3s}
+        .player-box.my-player{border-color:#e94560;box-shadow:0 0 20px rgba(233,69,96,0.3)}
+        .player-box.active-turn{border-color:#f39c12;box-shadow:0 0 25px rgba(243,156,18,0.5);animation:pulse 1s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+        .player-name{font-weight:bold;margin-bottom:8px;color:#e94560}
+        .player-cards{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:90px;align-items:center}
+        .player-cards .card{width:48px;height:70px;padding:4px}
+        .player-cards .card-center{font-size:1.2rem}
+        .player-cards .card-corner{font-size:.55rem}
+        .player-status{margin-top:8px;padding:6px;border-radius:5px;font-weight:bold;font-size:.85rem}
+        .status-win{background:rgba(39,174,96,0.3);color:#2ecc71}
+        .status-lose{background:rgba(231,76,60,0.3);color:#e74c3c}
+        .status-push{background:rgba(149,165,166,0.3);color:#bdc3c7}
+        .hand-value{font-size:1.1rem;font-weight:bold;color:#f39c12;margin-top:4px}
+        .message-area{text-align:center;padding:12px;background:rgba(0,0,0,0.3);border-radius:10px;margin:8px 0;font-size:1.1rem;color:#e94560;width:100%;max-width:900px}
+        .action-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+        .action-buttons .btn{min-width:110px;padding:14px 28px;font-size:1rem}
+        #game{display:none;flex-direction:column;align-items:center;padding:10px;min-height:100vh;width:100%}
+        @media(max-width:700px){
+          h1{font-size:1.6rem}
+          .card{width:55px;height:80px;padding:5px}
+          .card-center{font-size:1.3rem}
+          .card-corner{font-size:.55rem}
+          .player-cards .card{width:38px;height:56px}
+          .player-box{min-width:130px;padding:10px}
+          .action-buttons .btn{min-width:90px;padding:12px 18px;font-size:.9rem}
+          #menu{padding-top:30px}
+          .menu-section{padding:20px;margin:10px}
+        }
+      </style>
+
+      <div id="menu" class="screen">
+        <h1>♠ ♥ WHITEJACK ♦ ♣</h1>
+        <div class="menu-section">
+          <h2>Single Player</h2>
+          <input type="text" id="playerName" placeholder="Your name" maxlength="20" value="Player">
+          <div class="solo-buttons">
+            <button id="solo3Btn" class="btn btn-purple">vs 3 AI Players</button>
+            <button id="solo7Btn" class="btn btn-purple">vs 7 AI Players</button>
+          </div>
+        </div>
+        <div class="menu-section" style="opacity:0.6;pointer-events:none">
+          <h2>Multiplayer (requires server)</h2>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Run <code>npm start</code> on your server to enable multiplayer</p>
+        </div>
+      </div>
+
+      <div id="game" class="screen">
+        <div class="game-header">
+          <h1>♠ ♥ WHITEJACK ♦ ♣</h1>
+        </div>
+        <div id="dealerArea" class="game-area dealer-area">
+          <div class="area-label">Dealer</div>
+          <div class="cards-row"></div>
+        </div>
+        <div id="communalArea" class="game-area communal-area">
+          <div class="area-label">Communal Card</div>
+          <div class="cards-row"></div>
+        </div>
+        <div id="playersArea" class="players-container"></div>
+        <div id="messageArea" class="message-area"></div>
+        <div class="action-buttons">
+          <button id="hitBtn" class="btn btn-green" style="display:none">HIT</button>
+          <button id="standBtn" class="btn btn-red" style="display:none">STAND</button>
+          <button id="playAgainBtn" class="btn btn-purple" style="display:none">Play Again</button>
+          <button id="backToMenuBtn" class="btn btn-gray" style="display:none">Menu</button>
+        </div>
+      </div>
+
+      <script>
+        const suits={hearts:'\u2665',diamonds:'\u2666',clubs:'\u2663',spades:'\u2660'};
+        const suitColors={hearts:'#e74c3c',diamonds:'#e74c3c',clubs:'#2c3e50',spades:'#2c3e50'};
+
+        let aiPlayers=[],aiGameState=null,aiDeck=[];
+
+        function createDeck(){
+          const d=[];
+          ['hearts','diamonds','clubs','spades'].forEach(s=>{
+            ['2','3','4','5','6','7','8','9','10','J','Q','K','A'].forEach(r=>d.push({suit:s,rank:r}));
+          });
+          d.push({suit:'joker',rank:'black'},{suit:'joker',rank:'white'},{suit:'joker',rank:'red'},{suit:'joker',rank:'color'});
+          for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+          return d;
+        }
+
+        function calcHand(pc,cc,hc){
+          const j=[pc,cc,...hc].filter(c=>c&&c.suit==='joker');
+          if(j.some(c=>c.rank==='color'))return 100;
+          if(j.some(c=>c.rank==='black'||c.rank==='white'))return -1;
+          const r=[pc,cc,...hc].filter(c=>c&&c.suit!=='joker');
+          let t=0,a=0;
+          r.forEach(c=>{if(['J','Q','K'].includes(c.rank))t+=10;else if(c.rank==='A'){t+=11;a++}else t+=parseInt(c.rank)});
+          while(t>21&&a>0){t-=10;a--}
+          return t;
+        }
+
+        function cardHTML(c,h){
+          if(h)return'<div class="card card-back"></div>';
+          if(!c)return'<div class="card card-empty"></div>';
+          if(c.suit==='joker'){
+            const cl=c.rank==='color'||c.rank==='red'?'#27ae60':'#2c3e50';
+            const lb=c.rank==='color'||c.rank==='red'?'COLOR':'B&W';
+            return'<div class="card card-joker" style="background:'+cl+'"><div class="joker-symbol">\u2605</div><div class="joker-label">'+lb+'</div></div>';
+          }
+          return'<div class="card" style="color:'+suitColors[c.suit]+'">'+
+            '<div class="card-corner top-left"><div>'+c.rank+'</div><div>'+suits[c.suit]+'</div></div>'+
+            '<div class="card-center">'+suits[c.suit]+'</div>'+
+            '<div class="card-corner bottom-right"><div>'+c.rank+'</div><div>'+suits[c.suit]+'</div></div></div>';
+        }
+
+        function startSinglePlayer(n){
+          const name=document.getElementById('playerName').value.trim()||'Player';
+          aiDeck=createDeck();
+          aiPlayers=[{id:'player',name:name,card:aiDeck.pop(),hitCards:[],status:'playing',result:null,isAI:false}];
+          for(let i=1;i<=n;i++)aiPlayers.push({id:'ai'+i,name:'AI '+i,card:aiDeck.pop(),hitCards:[],status:'playing',result:null,isAI:true});
+          const cc=aiDeck.pop(),dc=aiDeck.pop();
+          aiGameState={players:aiPlayers,communalCard:cc,dealerCard:dc,gameState:'playing',currentPlayerIndex:0,message:'',yourId:'player',yourCard:aiPlayers[0].card};
+          showScreen('game');
+          updateUI();
+          runAI();
+        }
+
+        function showScreen(s){
+          document.querySelectorAll('.screen').forEach(e=>e.style.display='none');
+          document.getElementById(s).style.display='flex';
+        }
+
+        function updateUI(){
+          if(!aiGameState)return;
+          const s=aiGameState;
+          document.querySelector('#dealerArea .cards-row').innerHTML=cardHTML(s.dealerCard)+'<div class="card card-back"></div>';
+          const cc=document.querySelector('#communalArea .cards-row');
+          cc.innerHTML=cardHTML(s.communalCard);
+          cc.className='cards-row communal';
+
+          const pc=document.getElementById('playersArea');
+          pc.innerHTML='';
+          s.players.forEach((p,i)=>{
+            const me=!p.isAI,mt=i===s.currentPlayerIndex&&s.gameState==='playing'&&p.status==='playing';
+            let hv='';
+            if(p.card&&s.communalCard){const v=calcHand(p.card,s.communalCard,p.hitCards);hv=v===100?'WIN!':v===-1?'LOSE':''}
+            const hh=p.hitCards&&p.hitCards.length?p.hitCards.map(c=>cardHTML(c)).join(''):'';
+            let sc='',st='';
+            if(p.result){if(p.result.includes('WIN')){sc='status-win'}else if(p.result.includes('LOSE')||p.result.includes('BUST')){sc='status-lose'}else{sc='status-push'}}
+            const d=document.createElement('div');
+            d.className='player-box'+(me?' my-player':'')+(mt?' active-turn':'');
+            d.innerHTML='<div class="player-name">'+p.name+(me?' (You)':'')+'</div>'+
+              '<div class="player-cards">'+cardHTML(p.card)+hh+'</div>'+
+              '<div class="player-status '+sc+'">'+(p.result||(p.status==='playing'&&mt?'Your Turn':p.status))+'</div>'+
+              (hv&&!p.result?'<div class="hand-value">'+hv+'</div>':'');
+            pc.appendChild(d);
+          });
+
+          const mp=s.players.find(p=>p.id==='player');
+          const ca=mp&&mp.status==='playing'&&s.gameState==='playing'&&s.currentPlayerIndex===0;
+          document.getElementById('hitBtn').style.display=ca?'block':'none';
+          document.getElementById('standBtn').style.display=ca?'block':'none';
+          document.getElementById('playAgainBtn').style.display=s.gameState==='ended'?'block':'none';
+          document.getElementById('backToMenuBtn').style.display=s.gameState==='ended'?'block':'none';
+          if(s.message)document.getElementById('messageArea').textContent=s.message;
+        }
+
+        function aiHit(){
+          const c=aiDeck.pop(),cp=aiGameState.players[aiGameState.currentPlayerIndex];
+          cp.hitCards.push(c);
+          const v=calcHand(cp.card,aiGameState.communalCard,cp.hitCards);
+          if(v===100){cp.status='won';cp.result='WIN (Color Joker!)'}
+          else if(v===-1){cp.status='lost';cp.result='LOSE (Black/White Joker!)'}
+          else if(v>21){cp.status='bust';cp.result='BUST ('+v+')'}
+          updateUI();nextAI();
+        }
+
+        function aiStand(){
+          const cp=aiGameState.players[aiGameState.currentPlayerIndex];
+          const v=calcHand(cp.card,aiGameState.communalCard,cp.hitCards);
+          cp.status='stood';cp.result='Stand ('+v+')';
+          updateUI();nextAI();
+        }
+
+        function runAI(){
+          setTimeout(function(){
+            if(aiGameState.gameState!=='playing')return;
+            if(aiGameState.currentPlayerIndex>=aiGameState.players.length){endGame();return}
+            const cp=aiGameState.players[aiGameState.currentPlayerIndex];
+            if(cp.isAI&&cp.status==='playing'){
+              const v=calcHand(cp.card,aiGameState.communalCard,cp.hitCards);
+              let hit=false;
+              if(v<0||v===100||v===-1)hit=false;
+              else if(v<12)hit=true;
+              else if(v<15&&Math.random()<0.6)hit=true;
+              else if(v<17&&Math.random()<0.3)hit=true;
+              if(hit)aiHit();else aiStand();
+            }
+          },700);
+        }
+
+        function nextAI(){
+          aiGameState.currentPlayerIndex++;
+          if(aiGameState.currentPlayerIndex>=aiGameState.players.length)endGame();else runAI();
+        }
+
+        function endGame(){
+          aiGameState.gameState='ended';
+          const dh=calcHand(aiGameState.dealerCard,aiGameState.communalCard,[]);
+          const dcJ=[aiGameState.dealerCard,aiGameState.communalCard].some(c=>c.rank==='color');
+          const dbJ=[aiGameState.dealerCard,aiGameState.communalCard].some(c=>c.rank==='black'||c.rank==='white');
+          let dr;if(dcJ)dr=100;else if(dbJ)dr=-1;else dr=dh;
+          aiGameState.message='Dealer: '+(dr===100?'Color Joker!':dr===-1?'Black/White Joker!':dh);
+          aiGameState.players.forEach(p=>{
+            if(p.result&&(p.result.includes('WIN')||p.result.includes('LOSE')||p.result.includes('BUST')))return;
+            const ph=calcHand(p.card,aiGameState.communalCard,p.hitCards);
+            const drs=dr===100?'Color':dr===-1?'BW':dr;
+            if(ph>dr&&ph<=21)p.result='WIN ('+ph+' vs '+drs+')';
+            else if(ph<dr||ph>21)p.result='LOSE ('+(ph>21?'BUST':ph)+' vs '+drs+')';
+            else p.result='PUSH ('+ph+')';
+          });
+          updateUI();
+        }
+
+        function playerHit(){
+          const c=aiDeck.pop(),mp=aiGameState.players[0];
+          mp.hitCards.push(c);
+          const v=calcHand(mp.card,aiGameState.communalCard,mp.hitCards);
+          if(v===100){mp.status='won';mp.result='WIN (Color Joker!)'}
+          else if(v===-1){mp.status='lost';mp.result='LOSE (Black/White Joker!)'}
+          else if(v>21){mp.status='bust';mp.result='BUST ('+v+')'}
+          updateUI();
+          if(mp.status==='playing')runAI();
+        }
+
+        function playerStand(){
+          const mp=aiGameState.players[0];
+          const v=calcHand(mp.card,aiGameState.communalCard,mp.hitCards);
+          mp.status='stood';mp.result='Stand ('+v+')';
+          updateUI();nextAI();
+        }
+
+        function init(){
+          document.getElementById('solo3Btn').onclick=function(){startSinglePlayer(3)};
+          document.getElementById('solo7Btn').onclick=function(){startSinglePlayer(7)};
+          document.getElementById('hitBtn').onclick=playerHit;
+          document.getElementById('standBtn').onclick=playerStand;
+          document.getElementById('playAgainBtn').onclick=function(){startSinglePlayer(aiGameState?aiGameState.players.length-1:3)};
+          document.getElementById('backToMenuBtn').onclick=function(){showScreen('menu')};
+        }
+        window.onload=init;
+      </script>
+
+    </div>
+  </foreignObject>
+</svg>
